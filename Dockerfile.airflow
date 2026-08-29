@@ -1,0 +1,18 @@
+FROM apache/airflow:2.8.4-python3.11
+
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    git \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+# Install pipeline dependencies while preserving Airflow 2.8 core dependencies
+RUN pip install --no-cache-dir \
+    pandas>=2.0.0 \
+    pyarrow>=15.0.0 \
+    requests>=2.31.0 \
+    pydantic>=2.0.0 \
+    psycopg2-binary>=2.9.9

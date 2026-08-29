@@ -1,0 +1,72 @@
+# Environment variables
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+venv/
+env/
+myenv/
+ENV/
+env.bak/
+venv.bak/
+
+# Logs & Temporary files
+logs/
+*.log
+*.sqlite3
+*.db
+
+# Vector DB & Data persists
+agentic_engine/data/chroma_db/
+agentic_engine/data/vector_store/
+.chroma/
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+.antigravity-ide/
+
+# OS Specific
+.DS_Store
+Thumbs.db
+desktop.ini

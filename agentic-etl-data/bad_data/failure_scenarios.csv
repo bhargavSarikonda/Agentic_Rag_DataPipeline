@@ -1,0 +1,11 @@
+failure_id,failure_type,task_id,error_type,risk_level,recommended_action
+F001,Database connection timeout,load_orders,psycopg2.OperationalError,LOW,Retry failed Airflow task after database health check
+F002,PostgreSQL unavailable,load_orders,connection refused,LOW,Check database health and retry task
+F003,Schema mismatch,transform_orders,ColumnNotFoundException,MEDIUM,Compare schemas and propose a safe column mapping
+F004,Duplicate records,validate_data,DuplicateOrderException,LOW,Quarantine duplicates and rerun validation
+F005,Null primary/customer key,validate_data,DataQualityException,MEDIUM,Quarantine invalid records and stop downstream loading
+F006,Invalid date values,transform_orders,DateParseException,MEDIUM,Quarantine malformed records and rerun validation
+F007,Object-store permission failure,extract_orders,AccessDenied,HIGH,Escalate; do not modify IAM automatically
+F008,Docker container crash,load_orders,ContainerExitedUnexpectedly,MEDIUM,Check container logs and restart approved service
+F009,Memory exceeded,transform_orders,OutOfMemoryError,HIGH,Recommend resource increase; require approval
+F010,Data-quality threshold failure,quality_check,QualityThresholdExceeded,MEDIUM,Block downstream DAG and request investigation

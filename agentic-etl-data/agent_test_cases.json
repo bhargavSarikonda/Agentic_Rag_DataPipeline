@@ -1,0 +1,58 @@
+[
+  {
+    "case_id": "CASE001",
+    "failure": "psycopg2.OperationalError: connection refused",
+    "expected_retrieval": [
+      "database_failure.md",
+      "INC-001",
+      "INC-011",
+      "INC-021"
+    ],
+    "expected_diagnosis": "Transient PostgreSQL connectivity failure",
+    "expected_action": "retry_airflow_task",
+    "risk": "LOW",
+    "requires_human_approval": true
+  },
+  {
+    "case_id": "CASE002",
+    "failure": "ColumnNotFoundException: customer_id",
+    "expected_retrieval": [
+      "schema_failure.md",
+      "INC-003",
+      "INC-013",
+      "INC-023"
+    ],
+    "expected_diagnosis": "Source schema drift or column rename",
+    "expected_action": "propose_schema_mapping",
+    "risk": "MEDIUM",
+    "requires_human_approval": true
+  },
+  {
+    "case_id": "CASE003",
+    "failure": "DuplicateOrderException",
+    "expected_retrieval": [
+      "duplicate_data.md",
+      "INC-004",
+      "INC-014",
+      "INC-024"
+    ],
+    "expected_diagnosis": "Duplicate batch delivery",
+    "expected_action": "quarantine_duplicates",
+    "risk": "LOW",
+    "requires_human_approval": true
+  },
+  {
+    "case_id": "CASE004",
+    "failure": "AccessDenied",
+    "expected_retrieval": [
+      "permission_failure.md",
+      "INC-007",
+      "INC-017",
+      "INC-027"
+    ],
+    "expected_diagnosis": "Object-store permission problem",
+    "expected_action": "escalate",
+    "risk": "HIGH",
+    "requires_human_approval": true
+  }
+]
